@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camila XV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="lock-scroll">
+
+  <audio id="song" preload="auto">
+  <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+
+  <!-- COVER (shows first) -->
+  <section id="cover" class="screen screen--cover" aria-label="Portada">
+    <div class="bookWrap">
+      <button id="openBtn" class="coverBtn" type="button" aria-label="Abrir invitación">
+        <img class="coverImg" src="./cover.png" alt="Libro portada">
+      </button>
+
+      <button id="arrowBtn" class="arrowBtn" type="button" aria-label="Abrir">
+        <span class="arrow">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- INVITE (hidden until open) -->
+  <main id="invite" class="invite is-hidden" aria-label="Invitación">
+      <audio id="song" preload="auto">
+  <source src="./song.mp3" type="audio/mpeg">
+</audio>
+<section class="section section--letter" aria-label="Carta">
+  <div class="letterTextOnly">
+
+    <div class="letterParents">Maria Isabell y Alejandro Leos</div>
+
+    <div class="letterSmall">
+      Tienen el honor de invitarle cordialmente a la celebración de los Quince Años de su hija
+    </div>
+
+    <div class="letterCamila">Camila Sofía Leos</div>
+    
+    <div class="intro-frame">
+  <img src="mainframe.png" alt="Polaroid frame">
+</div>
+
+    <div class="letterItalic">Hace 15 años comenzó mi historia...</div>
+
+    <div class="letterBody">
+      Hoy, esa historia llega a una página especial, donde los sueños se visten de gala y los latidos del corazón suenan a vals.
+    </div>
+
+    <div class="letterBody">
+      Quiero que seas parte de este capítulo tan esperado. Te invito con mucho cariño a celebrar conmigo mis XV años, un momento que marcará mi vida para siempre.
+    </div>
+
+    <div class="letterFooter">
+      <b>Fecha:</b> 18 de julio de 2026<br/>
+      <b>Hora:</b> 4:00 p.m. – 11:00 p.m.
+    </div>
+
+ 
+
+  </div>
+</section>
+
+
+
+
+    <!-- SECTION 1: HERO -->
+    <section class="screen screen--hero" aria-label="Intro">
+      <div class="heroPhoto">
+        <img src="./camila.jpg" alt="Camila">
+      </div>
+
+      <div class="heroText">
+        <div class="name">Camila</div>
+        <div class="sub">MIS XV AÑOS</div>
+        <div class="date">18 JULIO 2026</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FAMILY -->
+    <section class="section section--family" aria-label="Familia">
+      <div class="familyContent">
+        <div class="goldDivider" aria-hidden="true">
+          <svg viewBox="0 0 600 80" width="100%" height="40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40,40 C120,10 160,70 240,40 C320,10 360,70 440,40 C500,20 540,25 560,40"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="300" cy="40" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <h2 class="hdr">EN COMPAÑÍA DE MIS PADRES</h2>
+        <div class="names">
+          <div class="person">Alejandro Leos</div>
+          <div class="person and">y</div>
+          <div class="person">Maria Leos</div>
+        </div>
+
+        <div class="sectionGap"></div>
+
+        <h2 class="hdr">Y MIS PADRINOS DE XV</h2>
+        <div class="names">
+          <div class="person">Alejandro Leos</div>
+          <div class="person and">y</div>
+          <div class="person">Maria Leos</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MUSIC + CALENDAR -->
+    <section class="section section--music" aria-label="Música y Calendario">
+      <div class="musicContent">
+
+        <div class="musicTitle fancyScript">Dale play a mi canción favorita</div>
+        <div class="songName">Once Upon a Dream</div>
+
+        <audio id="song" preload="metadata">
+          <source src="./song.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="player">
+          <button class="pBtn small" type="button" disabled>⇄</button>
+          <button class="pBtn" id="prevBtn" type="button">⏮</button>
+
+          <button class="pBtn play" id="playBtn" type="button">▶</button>
+
+          <button class="pBtn" id="nextBtn" type="button">⏭</button>
+          <button class="pBtn small" type="button" disabled>↻</button>
+        </div>
+
+        <input id="seek" class="seek" type="range" min="0" max="100" value="0">
+
+        <div class="calMonth">JULIO</div>
+        <div class="calDow">
+          <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+        </div>
+
+        <div class="calGrid">
+          <span class="empty"></span><span class="empty"></span><span class="empty"></span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+          <span>13</span>
+          <span>14</span><span>15</span><span>16</span><span>17</span><span class="heartDay">18</span><span>19</span><span>20</span>
+          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+          <span>28</span><span>29</span><span>30</span><span>31</span>
+        </div>
+<!-- Envelope message -->
+<div class="envelopeWrap">
+  <img src="./envelope.png" alt="Mensaje de invitación" class="envelopeImg">
+</div>
+
+      </div>
+    </section>
+<!-- SECTION 4: COUNTDOWN + POLAROIDS -->
+<section class="section section--countdown" aria-label="Cuenta regresiva">
+  <div class="countWrap">
+
+    <div class="countTitle">Tan solo faltan</div>
+
+    <div class="countRow" id="countdown" aria-label="Cuenta regresiva">
+      <div class="countBox">
+        <div class="countNum" data-days>--</div>
+        <div class="countLbl">DÍAS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-hours>--</div>
+        <div class="countLbl">HORAS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-minutes>--</div>
+        <div class="countLbl">MINUTOS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-seconds>--</div>
+        <div class="countLbl">SEGUNDOS</div>
+      </div>
+    </div>
+
+    <div class="countSub">para este día especial</div>
+
+    <div class="polaroids">
+      <img class="pol pol--a" src="./polaroid1.png" alt="Foto Polaroid 1">
+      <img class="pol pol--b" src="./polaroid2.png" alt="Foto Polaroid 2">
+    </div>
+
+  </div>
+</section>
+<section class="section--locations">
+  <div class="locationsContent">
+
+    <h2 class="locTitle">¿CUÁNDO Y DÓNDE?</h2>
+    <p class="locSub">
+      A continuación encontrarás la ubicación del evento y un botón directo a Google Maps para facilitar tu llegada.
+    </p>
+
+    <!-- EVENTO -->
+    <div class="eventBlock">
+      <h3 class="eventTitle">EVENTO</h3>
+
+      <!-- Venue sticker icon (custom) -->
+      <div class="stickerIcon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="86" height="86">
+          <!-- sticker blob -->
+          <path d="M60 10c17 0 33 7 41 20 8 13 9 31 2 45-7 14-18 26-33 32-15 6-33 7-47-2C9 96 5 78 10 61c5-17 14-31 29-40 7-4 14-11 21-11z"
+                fill="currentColor" opacity="0.16"/>
+
+          <!-- building / venue -->
+          <path d="M24 52l36-18 36 18v40H24V52z"
+                fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+          <path d="M24 52h72" fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+
+          <!-- columns -->
+          <path d="M38 52v40M50 52v40M70 52v40M82 52v40"
+                fill="none" stroke="currentColor" stroke-width="3" opacity="0.55"/>
+
+          <!-- stage arch -->
+          <path d="M46 66c6-10 22-10 28 0v26H46V66z"
+                fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+        </svg>
+      </div>
+
+      <p class="eventPlace">Oxnard Performing Arts Center</p>
+      <p class="eventAddr">800 Hobson Way, Oxnard, CA 93030</p>
+
+      <a class="locationBtn"
+         target="_blank"
+         rel="noopener"
+         href="https://www.google.com/maps?q=800+Hobson+Way,+Oxnard,+CA+93030">
+        VER UBICACIÓN
+      </a>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <!-- DRESS CODE -->
+    <div class="eventBlock">
+      <h3 class="eventTitle">CÓDIGO DE VESTIMENTA</h3>
+
+      <!-- Dress + tux sticker icon (custom) -->
+      <div class="stickerIcon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="86" height="86">
+          <!-- sticker blob -->
+          <path d="M60 10c18 0 35 8 43 22 8 14 7 33-1 48-8 15-22 27-38 31-16 4-35 1-48-9C3 90 2 70 9 54c7-16 18-28 34-36 7-3 10-8 17-8z"
+                fill="currentColor" opacity="0.16"/>
+
+          <!-- dress top/bow -->
+          <path d="M36 46l8-8 7 7 7-7 7 7 8-8"
+                fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+
+          <!-- dress body -->
+          <path d="M50 44c-2 10-8 12-14 20l-6 34h40l-6-34c-6-8-12-10-14-20z"
+                fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+
+          <!-- tux jacket -->
+          <path d="M78 46c8 6 12 14 12 24v28H70V70c0-8 3-16 8-24z"
+                fill="none" stroke="currentColor" stroke-width="4" opacity="0.9"/>
+          <path d="M74 58h12" fill="none" stroke="currentColor" stroke-width="4" opacity="0.55"/>
+          <path d="M76 64l6 6 6-6" fill="none" stroke="currentColor" stroke-width="4" opacity="0.55"/>
+        </svg>
+      </div>
+
+      <p class="dressText">Formal</p>
+    </div>
+
+  </div>
+</section>
+
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

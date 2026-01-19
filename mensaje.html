@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Déjame un mensaje – Camila</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="message-page">
+
+  <header class="msg-header section-bg">
+    <div class="card">
+      <a class="backlink" href="index.html">← Volver</a>
+      <h1 class="fleur title">Déjame un mensaje</h1>
+      <p class="hint">Puedes grabar audio o video y guardarlo. (Para “enviar” real, luego lo conectamos a un backend o a Google Drive/Form.)</p>
+    </div>
+  </header>
+
+  <main class="section-bg">
+    <section class="section">
+      <div class="card">
+        <h2 class="fleur title">Grabar</h2>
+
+        <div class="record-grid">
+          <div class="rec-box">
+            <div class="rec-title">Audio</div>
+            <div class="rec-actions">
+              <button class="primary-btn" id="audioStart" type="button">Grabar</button>
+              <button class="primary-btn ghost" id="audioStop" type="button" disabled>Detener</button>
+            </div>
+            <audio id="audioPreview" controls class="preview"></audio>
+            <a id="audioDownload" class="primary-btn ghost is-disabled" download="mensaje-audio.webm">Descargar</a>
+          </div>
+
+          <div class="rec-box">
+            <div class="rec-title">Video</div>
+            <div class="rec-actions">
+              <button class="primary-btn" id="videoStart" type="button">Grabar</button>
+              <button class="primary-btn ghost" id="videoStop" type="button" disabled>Detener</button>
+            </div>
+            <video id="videoPreview" controls playsinline class="preview"></video>
+            <a id="videoDownload" class="primary-btn ghost is-disabled" download="mensaje-video.webm">Descargar</a>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <h2 class="fleur title">Enviar (opcional)</h2>
+        <p class="hint">
+          Si quieres, puedo conectarlo para que se suba automáticamente (Google Drive / Firebase / Form).
+          Por ahora, puedes descargarlo y mandarlo por WhatsApp.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

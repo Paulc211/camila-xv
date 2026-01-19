@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camila XV</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="lock-scroll">
+
+  <audio id="song" preload="auto">
+  <source src="./song.mp3" type="audio/mpeg">
+</audio>
+
+
+  <!-- COVER (shows first) -->
+  <section id="cover" class="screen screen--cover" aria-label="Portada">
+    <div class="bookWrap">
+      <button id="openBtn" class="coverBtn" type="button" aria-label="Abrir invitación">
+        <img class="coverImg" src="./cover.png" alt="Libro portada">
+      </button>
+
+      <button id="arrowBtn" class="arrowBtn" type="button" aria-label="Abrir">
+        <span class="arrow">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- INVITE (hidden until open) -->
+  <main id="invite" class="invite is-hidden" aria-label="Invitación">
+<section class="section section--letter" aria-label="Carta">
+  <div class="letterTextOnly">
+
+    <div class="letterParents">Maria Isabell y Alejandro Leos</div>
+
+    <div class="letterSmall">
+      Tienen el honor de invitarle cordialmente a la celebración de los Quince Años de su hija
+    </div>
+
+    <div class="letterCamila">Camila Sofía Leos</div>
+    
+    <div class="intro-frame">
+  <img src="mainframe.png" alt="Polaroid frame">
+</div>
+
+    <div class="letterItalic">Hace 15 años comenzó mi historia...</div>
+
+    <div class="letterBody">
+      Hoy, esa historia llega a una página especial, donde los sueños se visten de gala y los latidos del corazón suenan a vals.
+    </div>
+
+    <div class="letterBody">
+      Quiero que seas parte de este capítulo tan esperado. Te invito con mucho cariño a celebrar conmigo mis XV años, un momento que marcará mi vida para siempre.
+    </div>
+
+    <div class="letterFooter">
+      <b>Fecha:</b> 18 de julio de 2026<br/>
+      <b>Hora:</b> 4:00 p.m. – 11:00 p.m.
+    </div>
+
+ 
+
+  </div>
+</section>
+
+
+
+
+    <!-- SECTION 1: HERO -->
+    <section class="screen screen--hero" aria-label="Intro">
+      <div class="heroPhoto">
+        <img src="./camila.jpg" alt="Camila">
+      </div>
+
+      <div class="heroText">
+        <div class="name">Camila</div>
+        <div class="sub">MIS XV AÑOS</div>
+        <div class="date">18 JULIO 2026</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FAMILY -->
+    <section class="section section--family" aria-label="Familia">
+      <div class="familyContent">
+        <div class="goldDivider" aria-hidden="true">
+          <svg viewBox="0 0 600 80" width="100%" height="40" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40,40 C120,10 160,70 240,40 C320,10 360,70 440,40 C500,20 540,25 560,40"
+                  fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="300" cy="40" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <h2 class="hdr">PADRINOS DE HONOR</h2>
+        <div class="names">
+          <div class="person">Maria De Jesus</div>
+          <div class="person and">y</div>
+          <div class="person">Guillermo Garcia</div>
+        </div>
+
+        <div class="sectionGap"></div>
+
+        <h2 class="hdr">CORTE DE HONOR</h2>
+        <h2 class="hdr">Chambelan De Honor</h2>
+        <div class="names">
+          <div class="person">Cristian Damian Lopez</div>
+          <h2 class="hdr">Chambelanes</h2>
+          <div class="person and">Jerry Alfaro</div>
+          <div class="person">Gerardo Arguello</div>
+          <div class="person">?</div>
+          <div class="person">?</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MUSIC + CALENDAR -->
+    <section class="section section--music" aria-label="Música y Calendario">
+      <div class="musicContent">
+
+        <div class="musicTitle fancyScript">Dale play a mi canción favorita</div>
+        <div class="songName">Beauty & The Beast</div>
+
+        <audio id="song" preload="metadata">
+          <source src="./song.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="player">
+          <button class="pBtn small" type="button" disabled>⇄</button>
+          <button class="pBtn" id="prevBtn" type="button">⏮</button>
+
+          <button class="pBtn play" id="playBtn" type="button">▶</button>
+
+          <button class="pBtn" id="nextBtn" type="button">⏭</button>
+          <button class="pBtn small" type="button" disabled>↻</button>
+        </div>
+
+        <input id="seek" class="seek" type="range" min="0" max="100" value="0">
+
+        <div class="calMonth">JULIO</div>
+        <div class="calDow">
+          <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+        </div>
+
+        <div class="calGrid">
+          <span class="empty"></span><span class="empty"></span><span class="empty"></span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+          <span>13</span>
+          <span>14</span><span>15</span><span>16</span><span>17</span><span class="heartDay">18</span><span>19</span><span>20</span>
+          <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+          <span>28</span><span>29</span><span>30</span><span>31</span>
+        </div>
+<!-- Envelope message -->
+<div class="envelopeWrap">
+  <img src="./envelope.png" alt="Mensaje de invitación" class="envelopeImg">
+</div>
+
+      </div>
+    </section>
+<!-- SECTION 4: COUNTDOWN + POLAROIDS -->
+<section class="section section--countdown" aria-label="Cuenta regresiva">
+  <div class="countWrap">
+
+    <div class="countTitle">Tan solo faltan</div>
+
+    <div class="countRow" id="countdown" aria-label="Cuenta regresiva">
+      <div class="countBox">
+        <div class="countNum" data-days>--</div>
+        <div class="countLbl">DÍAS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-hours>--</div>
+        <div class="countLbl">HORAS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-minutes>--</div>
+        <div class="countLbl">MINUTOS</div>
+      </div>
+
+      <div class="countSep">:</div>
+
+      <div class="countBox">
+        <div class="countNum" data-seconds>--</div>
+        <div class="countLbl">SEGUNDOS</div>
+      </div>
+    </div>
+
+    <div class="countSub">para este día especial</div>
+
+    <div class="polaroids">
+      <img class="pol pol--a" src="./polaroid1.png" alt="Foto Polaroid 1">
+      <img class="pol pol--b" src="./polaroid2.png" alt="Foto Polaroid 2">
+    </div>
+
+  </div>
+</section>
+<section class="section--locations">
+  <div class="locationsContent">
+
+    <h2 class="locTitle">PROGRAMA DEL EVENTO</h2>
+    <p class="locSub">
+      Te compartimos los detalles de la celebración.
+    </p>
+
+    <!-- RECEPCIÓN (keep address + button) -->
+    <div class="eventBlock">
+      <h3 class="eventTitle">RECEPCIÓN</h3>
+
+      <p class="eventPlace">Puertas abiertas a las <strong>4:00 PM</strong></p>
+      <p class="eventPlace">Oxnard Performing Arts Center</p>
+      <p class="eventAddr">800 Hobson Way, Oxnard, CA 93030</p>
+
+      <a class="locationBtn"
+         target="_blank"
+         rel="noopener"
+         href="https://www.google.com/maps?q=800+Hobson+Way,+Oxnard,+CA+93030">
+        VER UBICACIÓN
+      </a>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <!-- ITINERARIO -->
+    <div class="eventBlock">
+      <h3 class="eventTitle">CENA</h3>
+      <p class="eventPlace"><strong>4:00 PM – 5:30 PM</strong></p>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <div class="eventBlock">
+      <h3 class="eventTitle">CABINA DE FOTOS (PHOTO BOOTH)</h3>
+      <p class="eventPlace"><strong>4:00 PM – 6:00 PM</strong></p>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <div class="eventBlock">
+      <h3 class="eventTitle">CORONACIÓN TRADICIONAL</h3>
+      <p class="eventPlace"><strong>6:00 PM</strong></p>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <div class="eventBlock">
+      <h3 class="eventTitle">BAILE</h3>
+      <p class="eventPlace"><strong>7:00 PM</strong></p>
+    </div>
+
+    <div class="eventSpacer"></div>
+
+    <div class="eventBlock">
+      <h3 class="eventTitle">CLAUSURA DEL EVENTO</h3>
+      <p class="eventPlace"><strong>11:00 PM</strong></p>
+    </div>
+
+  </div>
+</section>
+
+<section class="section--details">
+
+  <div class="detailsContent">
+
+    <!-- SUGERENCIA DE REGALO -->
+    <h2 class="detailsTitle">Sugerencia de Regalo</h2>
+
+    <p class="detailsText">
+      Mi mejor regalo es tu presencia.<br>
+      Pero si algo me quieres obsequiar en efectivo, lo sabré apreciar.
+    </p>
+
+    <p class="detailsHighlight">Lluvia de sobres</p>
+
+    <!-- Envelope image -->
+    <div class="giftIcon">
+      <img src="./gift.png" alt="Lluvia de sobres">
+    </div>
+
+    <div class="detailsDivider"></div>
+
+    <!-- DETALLES IMPORTANTES -->
+    <h2 class="detailsTitle">Detalles Importantes</h2>
+
+    <p class="detailsText">
+      <strong>Código de vestimenta:</strong><br>
+      El color <strong>champagne</strong> y <strong>blanco</strong> está reservado exclusivamente para la quinceañera.<br>
+      Se solicita vestimenta formal.
+    </p>
+
+    <!-- Color examples -->
+    <div class="colorExamples">
+      <div class="colorItem">
+        <span class="colorCircle champagne"></span>
+        <span>Champagne</span>
+      </div>
+
+      <div class="colorItem">
+        <span class="colorCircle white"></span>
+        <span>Blanco</span>
+      </div>
+    </div>
+<!-- RSVP (PHONE-based + seats + yes/no + email) -->
+<div class="rsvpBlock" id="rsvp">
+  <h3 class="rsvpTitle">Confirmación de Asistencia (RSVP)</h3>
+  <p class="rsvpSub">(RSVP antes del 1 de junio de 2026)</p>
+
+  <!-- Step 1: phone lookup -->
+  <div class="rsvpRow">
+    <input
+      type="text"
+      id="rsvpPhone"
+      class="rsvpInput"
+      placeholder="Ingresa tu número de teléfono"
+      inputmode="numeric"
+      autocomplete="tel"
+    />
+    <button id="rsvpCheck" class="rsvpBtn" type="button">VERIFICAR</button>
+  </div>
+
+  <p id="rsvpMsg" class="rsvpResult"></p>
+
+  <!-- Step 2: shown after verification -->
+  <div id="rsvpStep2" class="rsvpStep2 is-hidden">
+    <p id="rsvpAllowed" class="rsvpAllowed"></p>
+
+    <div class="rsvpChoice">
+      <label class="rsvpRadio">
+        <input type="radio" name="attend" value="YES">
+        Sí asistiré
+      </label>
+
+      <label class="rsvpRadio">
+        <input type="radio" name="attend" value="NO">
+        No podré asistir
+      </label>
+    </div>
+
+    <div id="rsvpSeatsWrap" class="is-hidden">
+      <label class="rsvpLabel">¿Cuántas personas asistirán?</label>
+      <select id="rsvpSeats" class="rsvpSelect"></select>
+    </div>
+
+    <label class="rsvpLabel">Correo electrónico (para enviarte la confirmación)</label>
+    <input
+      id="rsvpEmail"
+      class="rsvpInput"
+      type="email"
+      placeholder="tucorreo@gmail.com"
+      autocomplete="email"
+    />
+
+    <button id="rsvpSubmit" class="rsvpBtnPrimary" type="button">ENVIAR RSVP</button>
+  </div>
+</div>
+
+
+  </div>
+
+</section>
+
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,716 @@
+/* Reset */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+/* Utility */
+.is-hidden { display: none; }
+
+/* Prevent scrolling until invite opens */
+body.lock-scroll {
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* Base screen */
+.screen {
+  width: 100%;
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== COVER ===== */
+.screen--cover {
+  background: #000;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* book container = arrow anchors here */
+.bookWrap{
+  position: relative;
+  display: inline-block;
+}
+
+/* clickable book */
+.coverBtn {
+  all: unset;
+  display: block;
+  cursor: pointer;
+}
+
+/* book image fully visible */
+.coverImg {
+  display: block;
+  max-width: 92vw;
+  max-height: 92svh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 48px rgba(0,0,0,0.45));
+}
+
+/* arrow hugs book edge */
+.arrowBtn{
+  position:absolute;
+  right:-14px;
+  top:50%;
+  transform: translateY(-50%);
+  width:52px;
+  height:52px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,0.35);
+  background:rgba(0,0,0,0.35);
+  color:#f2e7d6;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:5;
+  backdrop-filter: blur(6px);
+}
+
+.arrow{
+  font-size: 34px;
+  line-height: 1;
+  transform: translateX(2px);
+}
+
+/* Cover open animation */
+.screen--cover.opening .coverImg {
+  animation: coverOpen 700ms ease forwards;
+  transform-origin: left center;
+}
+
+@keyframes coverOpen {
+  0%   { transform: perspective(1200px) rotateY(0deg); filter: brightness(1); }
+  100% { transform: perspective(1200px) rotateY(-75deg); filter: brightness(0.7); }
+}
+
+/* ===== HERO (Camila photo) ===== */
+.screen--hero {
+  background: #000;
+}
+
+.heroPhoto {
+  position: absolute;
+  inset: 0;
+}
+
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* readable fade for text */
+.screen--hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55), rgba(0,0,0,0.10) 45%, rgba(0,0,0,0.00));
+  pointer-events: none;
+}
+
+.heroText {
+  position: absolute;
+  left: 50%;
+  bottom: 64px;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  padding: 0 16px;
+}
+
+.heroText .name {
+  font-family: "Fleur De Leah", cursive;
+  font-size: 64px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.heroText .sub {
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.heroText .date {
+  margin-top: 10px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  opacity: 0.9;
+}
+
+/* ===== FAMILY SECTION (sections.png background) ===== */
+.section--family{
+  min-height: 100svh;
+  padding: 96px 18px 120px;
+  background: url("./sections.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+.familyContent{
+  width: min(520px, 92vw);
+  text-align: center;
+}
+
+.goldDivider{
+  color: #e6d3a3;
+  margin: 0 auto 28px;
+  width: min(420px, 86vw);
+  opacity: 0.9;
+}
+
+.hdr{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: #bfa56a;
+  margin: 22px 0 26px;
+}
+
+.names{
+  display: grid;
+  gap: 14px;
+}
+
+.person{
+  font-family: "Fleur De Leah", cursive;
+  font-size: 42px;
+  line-height: 1.1;
+  color: #6f6a5f;
+}
+
+/* make the "y" smaller + lighter so it matches the reference */
+.person.and{
+  font-size: 30px;
+  opacity: 0.75;
+}
+
+.sectionGap{
+  height: 64px;
+}
+
+/* Mobile tuning */
+@media (max-width: 420px) {
+  .heroText .name { font-size: 56px; }
+  .arrowBtn { width: 52px; height: 52px; }
+
+  .hdr{
+    font-size: 16px;
+    letter-spacing: 0.14em;
+  }
+
+  .person{ font-size: 38px; }
+  .person.and{ font-size: 28px; }
+
+  .sectionGap{ height: 56px; }
+}
+/* SECTION 3: MUSIC + CALENDAR */
+.section--music{
+  min-height: 100svh;
+  padding: 90px 18px 120px;
+  background: url("./sections.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+.musicContent{
+  width: min(560px, 92vw);
+  text-align: center;
+}
+
+/* “gold dust” hint bar (simple, no polish yet) */
+.sparkTop{
+  height: 52px;
+  margin: 0 auto 18px;
+  width: min(520px, 92vw);
+  opacity: 0.55;
+  background: radial-gradient(circle at 70% 60%, rgba(230,211,163,0.45), transparent 60%),
+              linear-gradient(to right, transparent, rgba(230,211,163,0.55), transparent);
+  border-radius: 999px;
+}
+
+/* Title line like the example */
+.fancyScript{
+  font-family: "Fleur De Leah", cursive;
+  font-size: 46px;
+  line-height: 1.1;
+  color: #8b8173;
+  margin: 12px 0 10px;
+}
+
+.songName{
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 22px;
+  color: #6f6a5f;
+  margin-bottom: 16px;
+}
+
+/* Player */
+.player{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.pBtn{
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(191,165,106,0.45);
+  background: rgba(255,255,255,0.55);
+  color: #8a7a62;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pBtn.small{
+  width: 40px;
+  height: 40px;
+  opacity: 0.55;
+  cursor: default;
+}
+
+.pBtn.play{
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+  border-color: rgba(191,165,106,0.7);
+}
+
+.seek{
+  width: min(420px, 92vw);
+  margin: 14px auto 26px;
+  display: block;
+  accent-color: #bfa56a;
+}
+
+/* Calendar */
+.calMonth{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #d3a6b1; /* blush like the example */
+  font-size: 34px;
+  margin: 18px 0 10px;
+}
+
+.calDow{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  width: min(420px, 92vw);
+  margin: 0 auto 8px;
+  color: #7e776c;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.28em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.calGrid{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  width: min(420px, 92vw);
+  margin: 0 auto;
+  color: #8b8173;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+}
+
+.calGrid span{
+  padding: 8px 0;
+  border-radius: 999px;
+}
+
+.calGrid .empty{
+  opacity: 0;
+}
+
+/* Heart day */
+.heartDay{
+  position: relative;
+  color: #fff;
+  font-weight: 700;
+  background: rgba(211,166,177,0.9);
+}
+/* Envelope under calendar */
+.envelopeWrap{
+  margin: 24px auto 55px;     /* space from calendar */
+  width: min(520px, 92vw);
+  display: flex;
+  justify-content: center;
+}
+
+.envelopeImg{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+/* SECTION 4: COUNTDOWN + POLAROIDS */
+.section--countdown{
+  min-height: 100svh;
+  padding: 92px 18px 120px;
+  background: url("./sections.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+.countWrap{
+  width: min(700px, 94vw);
+  text-align: center;
+}
+
+/* Script titles (same as Camila) */
+.countTitle,
+.countSub{
+  font-family: "Fleur De Leah", cursive;
+  color: #e6d3a3;              /* champagne */
+  text-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+.countTitle{
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.countSub{
+  font-size: 44px;
+  line-height: 1;
+  margin: 18px 0 26px;
+}
+
+/* Countdown row */
+.countRow{
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.countBox{
+  min-width: 90px;
+}
+
+.countNum{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 56px;
+  letter-spacing: 0.02em;
+  color: #e6d3a3;              /* champagne gold numbers */
+  text-shadow: 0 18px 34px rgba(0,0,0,0.35);
+}
+
+.countLbl{
+  margin-top: 8px;
+  font-family: "Playfair Display", serif;
+  letter-spacing: 0.22em;
+  font-size: 12px;
+  color: rgba(230,211,163,0.85);
+}
+
+.countSep{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 54px;
+  color: rgba(230,211,163,0.9);
+  transform: translateY(-8px);
+}
+
+/* Polaroids */
+.polaroids{
+  position: relative;
+  width: min(680px, 94vw);
+  height: 320px;
+  margin: 10px auto 0;
+}
+
+.pol{
+  position: absolute;
+  width: min(320px, 46vw);
+  max-width: 340px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35));
+}
+
+.pol--a{
+  left: 4%;
+  bottom: 0;
+  transform: rotate(-10deg);
+}
+
+.pol--b{
+  right: 4%;
+  top: 10px;
+  transform: rotate(8deg);
+}
+
+/* Mobile */
+@media (max-width: 420px){
+  .countTitle{ font-size: 46px; }
+  .countSub{ font-size: 38px; }
+
+  .countNum{ font-size: 46px; }
+  .countSep{ font-size: 44px; transform: translateY(-6px); }
+
+  .polaroids{ height: 300px; }
+  .pol{ width: 62vw; max-width: 320px; }
+  .pol--a{ left: 0; transform: rotate(-8deg); }
+  .pol--b{ right: 0; top: 40px; transform: rotate(6deg); }
+}
+/* SECTION: CUANDO Y DONDE */
+.section--locations{
+  min-height: 100svh;
+  padding: 90px 18px 120px;
+  background: url("./sections.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+}
+
+.locationsContent{
+  width: min(560px, 92vw);
+  text-align: center;
+}
+
+/* Match invitation palette */
+.locTitle{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: #bfa56a;            /* same as .hdr */
+  margin: 6px 0 12px;
+  text-transform: uppercase;
+}
+
+.locSub{
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  color: #6f6a5f;            /* same as .person / .songName */
+  opacity: 0.80;
+  margin: 0 auto 38px;
+  width: min(520px, 92vw);
+  line-height: 1.5;
+}
+
+.eventBlock{
+  text-align: center;
+}
+
+.eventTitle{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  color: #bfa56a;            /* gold heading */
+  margin-bottom: 14px;
+}
+
+.stickerIcon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 14px;
+  color: #d3a6b1;            /* blush accent like calendar */
+}
+
+.eventPlace{
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: #8b8173;            /* same tone as .fancyScript */
+  margin-bottom: 6px;
+}
+
+.eventAddr{
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  color: #6f6a5f;
+  opacity: 0.80;
+  margin-bottom: 18px;
+}
+
+.locationBtn{
+  display: inline-block;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: rgba(211,166,177,0.95); /* same blush family */
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  box-shadow: 0 14px 24px rgba(0,0,0,0.10);
+}
+
+.locationBtn:active{
+  transform: scale(0.98);
+}
+
+.eventSpacer{
+  height: 64px;
+}
+
+.dressText{
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  color: #8b8173;
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+}
+/* INTRO LETTER SECTION — TIGHT + CLEAN */
+.section--letter{
+  min-height: 100svh;
+  padding: 72px 18px 84px;
+  background: url("./main.png") center / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+/* subtle readability only (NOT a box) */
+.section--letter::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.32), transparent 66%);
+}
+
+/* container */
+.letterTextOnly{
+  width: min(720px, 92vw);
+  position: relative;
+  z-index: 1;
+
+  /* THIS is what makes it “tight” and consistent */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* parents names (cursive, champagne, underlined) */
+.letterParents{
+  font-family: "Fleur De Leah", cursive;
+  font-size: 44px;
+  line-height: 1.05;
+  color: #e6d3a3;
+  margin: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 10px;
+  text-decoration-color: rgba(230,211,163,0.62);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+
+/* small line text */
+.letterSmall{
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.90);
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.30);
+  max-width: 62ch;
+}
+
+/* Camila name biggest */
+.letterCamila{
+  font-family: "Fleur De Leah", cursive;
+  font-size: 58px;
+  line-height: 1.03;
+  color: #f1e3bf;
+  margin: 6px 0 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 12px;
+  text-decoration-color: rgba(241,227,191,0.72);
+  text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+}
+
+/* FRAME (tight, right under Camila) */
+.intro-frame{
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 6px;
+}
+
+.intro-frame img{
+  width: 190px;
+  max-width: 46vw;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.35));
+  animation: float 6s ease-in-out infinite;
+}
+
+/* intro italic line */
+.letterItalic{
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 16px;
+  color: rgba(255,255,255,0.88);
+  margin: 6px 0 0;
+}
+
+/* main message */
+.letterBody{
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.88);
+  margin: 6px 0 0;
+  max-width: 57ch;
+}
+
+/* bottom info */
+.letterFooter{
+  margin-top: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.65;
+}
+
+/* floating */
+@keyframes float{
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* Mobile */
+@media (max-width: 420px){
+  .section--letter{ padding: 64px 16px 72px; }
+  .letterParents{ font-size: 38px; }
+  .letterCamila{ font-size: 50px; }
+  .intro-frame img{ width: 160px; }
+  .letterBody{ font-size: 15px; line-height: 1.7; }
+}
+/* Mobile crop control for main.png (Option B) */
+@media (max-width: 520px){
+  .section--letter{
+    background-position: center bottom; /* keeps bottom florals visible */
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
